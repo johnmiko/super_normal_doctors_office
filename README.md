@@ -32,14 +32,16 @@ level you paint under a different name.
   receptionist to talk; the door marked EXAM ROOMS leads to level 1.
 - **Level 1** (`level_1.tscn`): the "hallway". The last jump is impossible on
   purpose: you fall, get teleported back up, and an invisible floor lets you
-  walk to the goal.
+  walk to the goal. The room around it is `level_1_room.tscn`; its floor is
+  below the teleport trigger, so you never land on it.
 
-NPCs use `scripts/stickman_person.gd` (pick Standing or a sitting pose in the
-Inspector). Doors that change level use `scripts/door_to_scene.gd`.
+People use `scripts/person.gd`: add a Node3D, attach the script, then pick a
+body, skin and pose (standing, sitting, arms forward, arms up) in the
+Inspector. Doors that change level use `scripts/door_to_scene.gd`.
 
-Art assets (`assets/`) are not in git. The VNB Low Poly Office Set and the
-stickman model are backed up in OneDrive. The stickman is CC-BY-4.0, so credit
-"Stickman Rig Animated 2" by Robloxian Costa (Sketchfab) wherever the game is shared.
+The characters (`characters/kenney/`) are Kenney's "Animated Characters
+Protagonists", CC0, and are in git. The other art (`assets/`: the VNB Low Poly
+Office Set) is not in git; it's backed up in OneDrive.
 
 ## Web build (levels 0 and 1)
 

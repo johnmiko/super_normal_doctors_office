@@ -9,8 +9,7 @@
 [ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/FileCabinet_Standard.fbx" id="7_y7bec"]
 [ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Printer.fbx" id="8_ismci"]
 [ext_resource type="Script" path="res://scripts/npc_chat.gd" id="9_6xchq"]
-[ext_resource type="Script" path="res://scripts/stickman_person.gd" id="10_suehy"]
-[ext_resource type="PackedScene" path="res://assets/stickman_rig_animated_2_mixamos_idle_anim/scene.gltf" id="11_nbgm2"]
+[ext_resource type="Script" path="res://scripts/person.gd" id="10_suehy"]
 [ext_resource type="PackedScene" path="res://dialogue/dialogue.tscn" id="12_s7w72"]
 [ext_resource type="Script" path="res://dialogue/dialogue.gd" id="13_1357c"]
 [ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Chair_A.fbx" id="14_avoil"]
@@ -271,11 +270,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2.7)
 script = ExtResource("9_6xchq")
 dialogue_path = NodePath("UI/Dialogue")
 
-[node name="Stickman" type="Node3D" parent="Reception/Receptionist" unique_id=2126374429]
-transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
+[node name="Person" type="Node3D" parent="Reception/Receptionist" unique_id=2126374429]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 0, 0, 0)
 script = ExtResource("10_suehy")
-
-[node name="Model" type="Node3D" parent="Reception/Receptionist/Stickman" unique_id=1990850991 instance=ExtResource("11_nbgm2")]
+body = 1
+skin = 3
 
 [node name="Collision" type="StaticBody3D" parent="Reception/Receptionist" unique_id=761746595]
 
@@ -331,11 +330,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.5561639, -0.
 shape = SubResource("BoxShape3D_yxdvm")
 
 [node name="Patient1" type="Node3D" parent="WaitingArea" unique_id=1387040821]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 9.85, 0, 6.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.85, 0, 6.5)
 script = ExtResource("10_suehy")
 pose = 1
-
-[node name="Model" type="Node3D" parent="WaitingArea/Patient1" unique_id=1815078631 instance=ExtResource("11_nbgm2")]
+body = 0
+skin = 0
 
 [node name="Chair_1_3" type="Node3D" parent="WaitingArea" unique_id=879071263]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.7, 0, 6.5)
@@ -371,11 +370,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.5561639, -0.
 shape = SubResource("BoxShape3D_sgl3f")
 
 [node name="Patient2" type="Node3D" parent="WaitingArea" unique_id=1213731662]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 12.4, 0, 6.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.4, 0, 6.5)
 script = ExtResource("10_suehy")
 pose = 1
-
-[node name="Model" type="Node3D" parent="WaitingArea/Patient2" unique_id=2054493337 instance=ExtResource("11_nbgm2")]
+body = 2
+skin = 1
 
 [node name="Chair_1_6" type="Node3D" parent="WaitingArea" unique_id=266734704]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.25, 0, 6.5)
@@ -400,11 +399,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.5561639, -0.
 shape = SubResource("BoxShape3D_vd256")
 
 [node name="Patient3" type="Node3D" parent="WaitingArea" unique_id=1071420644]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 9, 0, 9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 9)
 script = ExtResource("10_suehy")
 pose = 2
-
-[node name="Model" type="Node3D" parent="WaitingArea/Patient3" unique_id=1116190594 instance=ExtResource("11_nbgm2")]
+body = 3
+skin = 2
 
 [node name="Chair_2_2" type="Node3D" parent="WaitingArea" unique_id=659422821]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.85, 0, 9)
@@ -429,11 +428,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.5561639, -0.
 shape = SubResource("BoxShape3D_xwcur")
 
 [node name="Patient4" type="Node3D" parent="WaitingArea" unique_id=462650064]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 10.7, 0, 9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.7, 0, 9)
 script = ExtResource("10_suehy")
 pose = 3
-
-[node name="Model" type="Node3D" parent="WaitingArea/Patient4" unique_id=1494756908 instance=ExtResource("11_nbgm2")]
+body = 0
+skin = 4
 
 [node name="Chair_2_4" type="Node3D" parent="WaitingArea" unique_id=708009016]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.55, 0, 9)
@@ -469,11 +468,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.5561639, -0.
 shape = SubResource("BoxShape3D_2k07p")
 
 [node name="Patient5" type="Node3D" parent="WaitingArea" unique_id=1520088579]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 13.25, 0, 9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.25, 0, 9)
 script = ExtResource("10_suehy")
 pose = 1
-
-[node name="Model" type="Node3D" parent="WaitingArea/Patient5" unique_id=1123881587 instance=ExtResource("11_nbgm2")]
+body = 1
+skin = 0
 
 [node name="CoffeeTable" type="Node3D" parent="WaitingArea" unique_id=141459084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 11.2)

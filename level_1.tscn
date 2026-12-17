@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://dru60kpstsqwb"]
+[gd_scene load_steps=14 format=3 uid="uid://dru60kpstsqwb"]
 
 [ext_resource type="PackedScene" uid="uid://br01chminlckq" path="res://player.tscn" id="1_egysl"]
 [ext_resource type="Script" path="res://CollisionShape3D.gd" id="9_i2c6m"]
 [ext_resource type="PackedScene" uid="uid://bsm7ebc78rp6f" path="res://level_1_platform.tscn" id="9_wcvp6"]
+[ext_resource type="PackedScene" path="res://level_1_room.tscn" id="10_room"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lktsm"]
 size = Vector3(48.2826, 1, 72.301)
@@ -19,9 +20,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):	
-	if has_overlapping_bodies():
-		print(\"has overlapping bodies\")
-		var player = get_node(\"../player\")
+	var player = get_node(\"../player\")
+	# Only the player counts (the room's walls also reach down here).
+	if player in get_overlapping_bodies():
 		var position = player.position
 		print(player.position)
 		# Respawn just above where they fell, but never past the goal's front
@@ -83,6 +84,7 @@ size = Vector3(50, 1, 50)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.945433, 0.325816, 0, -0.325816, 0.945433, 0, 8.28375, 0)
+light_energy = 0.4
 
 [node name="player" parent="." instance=ExtResource("1_egysl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.8019)
@@ -124,6 +126,8 @@ shape = SubResource("BoxShape3D_v6dmi")
 script = ExtResource("9_i2c6m")
 
 [node name="Level1PlatformNode3D" parent="." instance=ExtResource("9_wcvp6")]
+
+[node name="Level1Room" parent="." instance=ExtResource("10_room")]
 
 [node name="InvisibleFloorStaticBody3D" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -29.486)

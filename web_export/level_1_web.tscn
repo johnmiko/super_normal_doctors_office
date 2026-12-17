@@ -1,12 +1,13 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://player.tscn" id="1_cbua6"]
-[ext_resource type="Script" path="res://CharacterBody3D.gd" id="2_7aq6i"]
-[ext_resource type="Script" path="res://CollisionShape3D.gd" id="3_q3phf"]
-[ext_resource type="Material" path="res://materials/platform_start.tres" id="4_vbnyw"]
-[ext_resource type="Material" path="res://materials/platform_jump.tres" id="5_7mrn8"]
-[ext_resource type="Material" path="res://materials/end_area_wall.tres" id="6_vkkne"]
-[ext_resource type="Material" path="res://materials/platform_goal.tres" id="7_0jv3d"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_7aq6i"]
+[ext_resource type="Script" path="res://CharacterBody3D.gd" id="2_q3phf"]
+[ext_resource type="Script" path="res://CollisionShape3D.gd" id="3_vbnyw"]
+[ext_resource type="Material" path="res://materials/platform_start.tres" id="4_7mrn8"]
+[ext_resource type="Material" path="res://materials/platform_jump.tres" id="5_vkkne"]
+[ext_resource type="Material" path="res://materials/end_area_wall.tres" id="6_0jv3d"]
+[ext_resource type="Material" path="res://materials/platform_goal.tres" id="7_mylgn"]
+[ext_resource type="PackedScene" path="res://level_1_room.tscn" id="8_vkgcw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lktsm"]
 size = Vector3(48.2826, 1, 72.301)
@@ -23,9 +24,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):	
-	if has_overlapping_bodies():
-		print(\"has overlapping bodies\")
-		var player = get_node(\"../player\")
+	var player = get_node(\"../player\")
+	# Only the player counts (the room's walls also reach down here).
+	if player in get_overlapping_bodies():
 		var position = player.position
 		print(player.position)
 		# Respawn just above where they fell, but never past the goal's front
@@ -77,11 +78,11 @@ func _process(delta):
 [sub_resource type="BoxShape3D" id="BoxShape3D_v6dmi"]
 size = Vector3(9, 0.4, 5)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_mylgn"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_peumg"]
 _surfaces = [{
 "aabb": AABB(-6, 0, -6, 11, 1, 12),
 "format": 34359738369,
-"material": ExtResource("4_vbnyw"),
+"material": ExtResource("4_7mrn8"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -89,7 +90,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_vkgcw"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_5q5hn"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(-6, 0, -6, 11, 1, 12),
@@ -97,23 +98,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("4_vbnyw"),
+"material": ExtResource("4_7mrn8"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AADAwAAAgD8AAMDAAADAwAAAgD8AAMBAAADAwAAAAAAAAMBAAADAwAAAAAAAAMDAAACgQAAAAAAAAMDAAACgQAAAAAAAAMBAAACgQAAAgD8AAMBAAACgQAAAgD8AAMDAAADAwAAAgD8AAMBAAADAwAAAgD8AAMDAAACgQAAAgD8AAMDAAACgQAAAgD8AAMBAAADAwAAAAAAAAMBAAADAwAAAgD8AAMBAAACgQAAAgD8AAMBAAACgQAAAAAAAAMBAAADAwAAAAAAAAMDAAADAwAAAAAAAAMBAAACgQAAAAAAAAMBAAACgQAAAAAAAAMDAAADAwAAAgD8AAMDAAADAwAAAAAAAAMDAAACgQAAAAAAAAMDAAACgQAAAgD8AAMDAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_mylgn")
+shadow_mesh = SubResource("ArrayMesh_peumg")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_peumg"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6bwmr"]
 points = PackedVector3Array(-6, 1, -6, -6, 1, 6, -6, 0, 6, -6, 0, -6, 5, 1, -6, 5, 1, 6, 5, 0, 6, 5, 0, -6)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_5q5hn"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_lprfj"]
 _surfaces = [{
 "aabb": AABB(0, 0, 4, 4, 1, 4),
 "format": 34359738369,
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -121,7 +122,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_6bwmr"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_hm4dn"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 4, 4, 1, 4),
@@ -129,23 +130,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAIBAAAAAAAAAgD8AAABBAAAAAAAAAAAAAABBAAAAAAAAAAAAAIBAAACAQAAAAAAAAIBAAACAQAAAAAAAAABBAACAQAAAgD8AAABBAACAQAAAgD8AAIBAAAAAAAAAgD8AAABBAAAAAAAAgD8AAIBAAACAQAAAgD8AAIBAAACAQAAAgD8AAABBAAAAAAAAAAAAAABBAAAAAAAAgD8AAABBAACAQAAAgD8AAABBAACAQAAAAAAAAABBAAAAAAAAAAAAAIBAAAAAAAAAAAAAAABBAACAQAAAAAAAAABBAACAQAAAAAAAAIBAAAAAAAAAgD8AAIBAAAAAAAAAAAAAAIBAAACAQAAAAAAAAIBAAACAQAAAgD8AAIBAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_5q5hn")
+shadow_mesh = SubResource("ArrayMesh_lprfj")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lprfj"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8mnud"]
 points = PackedVector3Array(0, 1, 4, 0, 1, 8, 0, 0, 8, 0, 0, 4, 4, 1, 4, 4, 1, 8, 4, 0, 8, 4, 0, 4)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_hm4dn"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_5krau"]
 _surfaces = [{
 "aabb": AABB(0, 0, 1, 3, 1, 3),
 "format": 34359738369,
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -153,7 +154,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_8mnud"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_535fp"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 1, 3, 1, 3),
@@ -161,23 +162,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAIA/AAAAAAAAgD8AAIBAAAAAAAAAAAAAAIBAAAAAAAAAAAAAAIA/AABAQAAAAAAAAIA/AABAQAAAAAAAAIBAAABAQAAAgD8AAIBAAABAQAAAgD8AAIA/AAAAAAAAgD8AAIBAAAAAAAAAgD8AAIA/AABAQAAAgD8AAIA/AABAQAAAgD8AAIBAAAAAAAAAAAAAAIBAAAAAAAAAgD8AAIBAAABAQAAAgD8AAIBAAABAQAAAAAAAAIBAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIBAAABAQAAAAAAAAIBAAABAQAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAAAAAAIA/AABAQAAAAAAAAIA/AABAQAAAgD8AAIA/AAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_hm4dn")
+shadow_mesh = SubResource("ArrayMesh_5krau")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5krau"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r4foi"]
 points = PackedVector3Array(0, 1, 1, 0, 1, 4, 0, 0, 4, 0, 0, 1, 3, 1, 1, 3, 1, 4, 3, 0, 4, 3, 0, 1)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_535fp"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_4bd7v"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 1, 2),
 "format": 34359738369,
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -185,7 +186,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_r4foi"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_j2ft3"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 1, 2),
@@ -193,23 +194,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAgD8AAABAAAAAQAAAgD8AAAAAAAAAAAAAgD8AAABAAAAAAAAAgD8AAAAAAAAAQAAAgD8AAAAAAAAAQAAAgD8AAABAAAAAAAAAAAAAAABAAAAAAAAAgD8AAABAAAAAQAAAgD8AAABAAAAAQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAgD8AAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_535fp")
+shadow_mesh = SubResource("ArrayMesh_4bd7v")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4bd7v"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l77gq"]
 points = PackedVector3Array(0, 1, 0, 0, 1, 2, 0, 0, 2, 0, 0, 0, 2, 1, 0, 2, 1, 2, 2, 0, 2, 2, 0, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_j2ft3"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_k55a0"]
 _surfaces = [{
 "aabb": AABB(0, 0, 2, 1, 1, 1),
 "format": 34359738369,
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -217,7 +218,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_l77gq"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_ir2un"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 2, 1, 1, 1),
@@ -225,63 +226,31 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("5_7mrn8"),
+"material": ExtResource("5_vkkne"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAABAAAAAAAAAgD8AAEBAAAAAAAAAAAAAAEBAAAAAAAAAAAAAAABAAACAPwAAAAAAAABAAACAPwAAAAAAAEBAAACAPwAAgD8AAEBAAACAPwAAgD8AAABAAAAAAAAAgD8AAEBAAAAAAAAAgD8AAABAAACAPwAAgD8AAABAAACAPwAAgD8AAEBAAAAAAAAAAAAAAEBAAAAAAAAAgD8AAEBAAACAPwAAgD8AAEBAAACAPwAAAAAAAEBAAAAAAAAAAAAAAABAAAAAAAAAAAAAAEBAAACAPwAAAAAAAEBAAACAPwAAAAAAAABAAAAAAAAAgD8AAABAAAAAAAAAAAAAAABAAACAPwAAAAAAAABAAACAPwAAgD8AAABAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_j2ft3")
+shadow_mesh = SubResource("ArrayMesh_k55a0")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k55a0"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kbklm"]
 points = PackedVector3Array(0, 1, 2, 0, 1, 3, 0, 0, 3, 0, 0, 2, 1, 1, 2, 1, 1, 3, 1, 0, 3, 1, 0, 2)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ir2un"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_rfdq4"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 4, 5),
 "format": 34359738369,
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
 "vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAAAAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAA")
 }]
 blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_kbklm"]
-lightmap_size_hint = Vector2i(1000, 1000)
-_surfaces = [{
-"aabb": AABB(0, 0, 0, 1, 4, 5),
-"attribute_data": PackedByteArray("/////wAAAAAAAIDAiy46PczMTD3/////AACgwAAAgMD///8+zMxMPf////8AAKDAAAAAAP///z5mZuY+/////wAAAAAAAAAAiy46PWZm5j7/////AAAAAAAAAACLLjo9zMwMP/////8AAKDAAAAAAP///z7MzAw//////wAAoMAAAIDA////PjIzcz//////AAAAAAAAgMCLLjo9MjNzP/////8AAAAAAACgwNFFFz/MzEw9/////wAAAAAAAAAA0UUXP8zMDD//////AACAvwAAAACiiy4/zMwMP/////8AAIC/AACgwKKLLj/MzEw9/////wAAAAAAAAAA0UUXP2ZmJj//////AAAAAAAAgMAWXXQ/ZmYmP/////8AAIC/AACAwBZddD///z8//////wAAgL8AAAAA0UUXP///Pz//////AAAAAAAAAAB00UU/zMxMPf////8AAAAAAACgwHTRRT/MzAw//////wAAgL8AAKDARRddP8zMDD//////AACAvwAAAABFF10/zMxMPf////8AAAAAAACAwNFFFz+ZmVk//////wAAAAAAAAAAFl10P5mZWT//////AACAvwAAAAAWXXQ/MjNzP/////8AAIC/AACAwNFFFz8yM3M/"),
-"format": 34359742527,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("6_vkkne"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ir2un")
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rfdq4"]
-points = PackedVector3Array(0, 4, 0, 0, 4, 5, 0, 0, 5, 0, 0, 0, 1, 4, 0, 1, 4, 5, 1, 0, 5, 1, 0, 0)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o6drb"]
-_surfaces = [{
-"aabb": AABB(0, 0, 0, 1, 4, 5),
-"format": 34359738369,
-"material": ExtResource("6_vkkne"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAAAAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_8ogv7"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 4, 5),
@@ -289,23 +258,55 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_o6drb")
+shadow_mesh = SubResource("ArrayMesh_rfdq4")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_khbp3"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8ogv7"]
 points = PackedVector3Array(0, 4, 0, 0, 4, 5, 0, 0, 5, 0, 0, 0, 1, 4, 0, 1, 4, 5, 1, 0, 5, 1, 0, 0)
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_khbp3"]
+_surfaces = [{
+"aabb": AABB(0, 0, 0, 1, 4, 5),
+"format": 34359738369,
+"material": ExtResource("6_0jv3d"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAAAAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAA")
+}]
+blend_shape_mode = 0
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_3eqth"]
+lightmap_size_hint = Vector2i(1000, 1000)
+_surfaces = [{
+"aabb": AABB(0, 0, 0, 1, 4, 5),
+"attribute_data": PackedByteArray("/////wAAAAAAAIDAiy46PczMTD3/////AACgwAAAgMD///8+zMxMPf////8AAKDAAAAAAP///z5mZuY+/////wAAAAAAAAAAiy46PWZm5j7/////AAAAAAAAAACLLjo9zMwMP/////8AAKDAAAAAAP///z7MzAw//////wAAoMAAAIDA////PjIzcz//////AAAAAAAAgMCLLjo9MjNzP/////8AAAAAAACgwNFFFz/MzEw9/////wAAAAAAAAAA0UUXP8zMDD//////AACAvwAAAACiiy4/zMwMP/////8AAIC/AACgwKKLLj/MzEw9/////wAAAAAAAAAA0UUXP2ZmJj//////AAAAAAAAgMAWXXQ/ZmYmP/////8AAIC/AACAwBZddD///z8//////wAAgL8AAAAA0UUXP///Pz//////AAAAAAAAAAB00UU/zMxMPf////8AAAAAAACgwHTRRT/MzAw//////wAAgL8AAKDARRddP8zMDD//////AACAvwAAAABFF10/zMxMPf////8AAAAAAACAwNFFFz+ZmVk//////wAAAAAAAAAAFl10P5mZWT//////AACAvwAAAAAWXXQ/MjNzP/////8AAIC/AACAwNFFFz8yM3M/"),
+"format": 34359742527,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("6_0jv3d"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAKBAAACAPwAAgEAAAKBAAACAPwAAgEAAAAAAAAAAAAAAgEAAAKBAAAAAAAAAgEAAAAAAAACAPwAAgEAAAAAAAACAPwAAgEAAAKBAAAAAAAAAAAAAAKBAAAAAAAAAgEAAAKBAAACAPwAAgEAAAKBAAACAPwAAAAAAAKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAACAPwAAAAAAAKBAAACAPwAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_khbp3")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_20dtx"]
+points = PackedVector3Array(0, 4, 0, 0, 4, 5, 0, 0, 5, 0, 0, 0, 1, 4, 0, 1, 4, 5, 1, 0, 5, 1, 0, 0)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wfcfp"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 5, 4, 1),
 "format": 34359738369,
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -313,7 +314,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_20dtx"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_3tvrx"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 5, 4, 1),
@@ -321,23 +322,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgEAAAAAAAAAAAAAAgEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACgQAAAAAAAAAAAAACgQAAAAAAAAIA/AACgQAAAgEAAAIA/AACgQAAAgEAAAAAAAAAAAAAAgEAAAIA/AAAAAAAAgEAAAAAAAACgQAAAgEAAAAAAAACgQAAAgEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgEAAAIA/AACgQAAAgEAAAIA/AACgQAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AACgQAAAAAAAAIA/AACgQAAAAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAACgQAAAAAAAAAAAAACgQAAAgEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_3eqth")
+shadow_mesh = SubResource("ArrayMesh_wfcfp")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wfcfp"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uqoaf"]
 points = PackedVector3Array(0, 4, 0, 0, 4, 1, 0, 0, 1, 0, 0, 0, 5, 4, 0, 5, 4, 1, 5, 0, 1, 5, 0, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_3tvrx"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_k2yeq"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 4, 2, 1),
 "format": 34359738369,
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -345,7 +346,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_uqoaf"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_n1n3g"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 4, 2, 1),
@@ -353,23 +354,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAAEAAAAAAAAAAAAAAAEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAACAQAAAAAAAAIA/AACAQAAAAEAAAIA/AACAQAAAAEAAAAAAAAAAAAAAAEAAAIA/AAAAAAAAAEAAAAAAAACAQAAAAEAAAAAAAACAQAAAAEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAEAAAIA/AACAQAAAAEAAAIA/AACAQAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AACAQAAAAAAAAIA/AACAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAACAQAAAAEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_3tvrx")
+shadow_mesh = SubResource("ArrayMesh_k2yeq")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k2yeq"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hao81"]
 points = PackedVector3Array(0, 2, 0, 0, 2, 1, 0, 0, 1, 0, 0, 0, 4, 2, 0, 4, 2, 1, 4, 0, 1, 4, 0, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_n1n3g"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_spt13"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 2, 1),
 "format": 34359738369,
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -377,7 +378,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_hao81"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_43fus"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 2, 1),
@@ -385,23 +386,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("6_vkkne"),
+"material": ExtResource("6_0jv3d"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAAEAAAAAAAAAAAAAAAEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAEAAAIA/AACAPwAAAEAAAAAAAAAAAAAAAEAAAIA/AAAAAAAAAEAAAAAAAACAPwAAAEAAAAAAAACAPwAAAEAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAEAAAIA/AACAPwAAAEAAAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAEAAAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_n1n3g")
+shadow_mesh = SubResource("ArrayMesh_spt13")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_spt13"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ddrfy"]
 points = PackedVector3Array(0, 2, 0, 0, 2, 1, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1, 2, 1, 1, 0, 1, 1, 0, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_43fus"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_nop8h"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 1, 1),
 "format": 34359738369,
-"material": ExtResource("7_0jv3d"),
+"material": ExtResource("7_mylgn"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -409,7 +410,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ddrfy"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_j27bf"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 1, 1, 1),
@@ -417,23 +418,23 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("7_0jv3d"),
+"material": ExtResource("7_mylgn"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAAAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_43fus")
+shadow_mesh = SubResource("ArrayMesh_nop8h")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nop8h"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q1dd8"]
 points = PackedVector3Array(0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_j27bf"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_36w57"]
 _surfaces = [{
 "aabb": AABB(0, 0, 7, 11, 1, 5),
 "format": 34359738369,
-"material": ExtResource("7_0jv3d"),
+"material": ExtResource("7_mylgn"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -441,7 +442,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_q1dd8"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_juxng"]
 lightmap_size_hint = Vector2i(1000, 1000)
 _surfaces = [{
 "aabb": AABB(0, 0, 7, 11, 1, 5),
@@ -449,16 +450,16 @@ _surfaces = [{
 "format": 34359742527,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
-"material": ExtResource("7_0jv3d"),
+"material": ExtResource("7_mylgn"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AAAAAAAAgD8AAOBAAAAAAAAAgD8AAEBBAAAAAAAAAAAAAEBBAAAAAAAAAAAAAOBAAAAwQQAAAAAAAOBAAAAwQQAAAAAAAEBBAAAwQQAAgD8AAEBBAAAwQQAAgD8AAOBAAAAAAAAAgD8AAEBBAAAAAAAAgD8AAOBAAAAwQQAAgD8AAOBAAAAwQQAAgD8AAEBBAAAAAAAAAAAAAEBBAAAAAAAAgD8AAEBBAAAwQQAAgD8AAEBBAAAwQQAAAAAAAEBBAAAAAAAAAAAAAOBAAAAAAAAAAAAAAEBBAAAwQQAAAAAAAEBBAAAwQQAAAAAAAOBAAAAAAAAAgD8AAOBAAAAAAAAAAAAAAOBAAAAwQQAAAAAAAOBAAAAwQQAAgD8AAOBAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAD///9//////////3//////////f/////////9///////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//fwAAAAD/P/9/AAAAAP8//38AAAAA/z//fwAAAAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_j27bf")
+shadow_mesh = SubResource("ArrayMesh_36w57")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_36w57"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nhwp6"]
 points = PackedVector3Array(0, 1, 7, 0, 1, 12, 0, 0, 12, 0, 0, 7, 11, 1, 7, 11, 1, 12, 11, 0, 12, 11, 0, 7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fa41f"]
@@ -467,196 +468,199 @@ size = Vector3(50, 1, 50)
 [sub_resource type="BoxShape3D" id="BoxShape3D_m1h5h"]
 size = Vector3(50, 1, 50)
 
-[node name="level_1" type="Node3D" unique_id=1396897160]
+[node name="level_1" type="Node3D" unique_id=1157127082]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=180269412]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1118676737]
 transform = Transform3D(1, 0, 0, 0, 0.945433, 0.325816, 0, -0.325816, 0.945433, 0, 8.28375, 0)
+light_energy = 0.4
 
-[node name="player" type="CharacterBody3D" parent="." unique_id=1160211600 instance=ExtResource("1_cbua6")]
+[node name="player" type="CharacterBody3D" parent="." unique_id=1807448916 instance=ExtResource("1_7aq6i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.8019)
-script = ExtResource("2_7aq6i")
+script = ExtResource("2_q3phf")
 
-[node name="Camera" type="Camera3D" parent="player" unique_id=2071020201]
+[node name="Camera" type="Camera3D" parent="player" unique_id=317464248]
 transform = Transform3D(0.999957, 2.99752e-05, -0.00928451, 0, 0.999995, 0.00322851, 0.00928456, -0.00322837, 0.999952, -0.0689928, 0.029552, -0.276869)
 current = true
 fov = 85.0
 
-[node name="respawn collision" type="Area3D" parent="." unique_id=1864512570]
+[node name="respawn collision" type="Area3D" parent="." unique_id=905070309]
 transform = Transform3D(-0.999957, -2.9975e-05, 0.00928442, 0, 0.999995, 0.00322851, -0.00928447, 0.00322837, -0.999952, 0.0372552, 7.18482, -12.3081)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="respawn collision" unique_id=144248879]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="respawn collision" unique_id=1805173048]
 transform = Transform3D(10.5247, 1.27329e-11, -3.72529e-09, 2.91038e-11, 0.988295, 5.58794e-09, 2.23517e-08, -2.32831e-09, 4.30843, -2.98023e-08, -14.4009, -4.76837e-07)
 shape = SubResource("BoxShape3D_lktsm")
 
-[node name="FallAreaArea3D" type="Area3D" parent="." unique_id=2109310337]
+[node name="FallAreaArea3D" type="Area3D" parent="." unique_id=424499774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, -32)
 visible = false
 script = SubResource("GDScript_rukeu")
 metadata/_edit_group_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FallAreaArea3D" unique_id=2102341635]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FallAreaArea3D" unique_id=1892052522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.57831, 0)
 mesh = SubResource("BoxMesh_rtms5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FallAreaArea3D" unique_id=1442418918]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallAreaArea3D" unique_id=1457625053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.304932, -3.64337, 0.15686)
 shape = SubResource("BoxShape3D_t8j4e")
 script = SubResource("GDScript_ujcnl")
 
-[node name="ToLevel2Area3D2" type="Area3D" parent="." unique_id=1762534288]
+[node name="ToLevel2Area3D2" type="Area3D" parent="." unique_id=401151647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.8, -49.5)
 script = SubResource("GDScript_4x0ig")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ToLevel2Area3D2" unique_id=1140760665]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToLevel2Area3D2" unique_id=2115739376]
 shape = SubResource("BoxShape3D_v6dmi")
-script = ExtResource("3_q3phf")
+script = ExtResource("3_vbnyw")
 
-[node name="Level1PlatformNode3D" type="Node3D" parent="." unique_id=331400281]
+[node name="Level1PlatformNode3D" type="Node3D" parent="." unique_id=1092651142]
 
-[node name="PlatformNode3D" type="Node3D" parent="Level1PlatformNode3D" unique_id=11183503]
+[node name="PlatformNode3D" type="Node3D" parent="Level1PlatformNode3D" unique_id=420597002]
 
-[node name="block0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1538791064]
+[node name="block0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1849791849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -2, -13)
 
-[node name="_MeshInstance3D_2" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/block0" unique_id=605268637]
-mesh = SubResource("ArrayMesh_vkgcw")
+[node name="_MeshInstance3D_2" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/block0" unique_id=330626890]
+mesh = SubResource("ArrayMesh_5q5hn")
 
-[node name="_StaticBody3D_3" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/block0" unique_id=1744369607]
+[node name="_StaticBody3D_3" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/block0" unique_id=2074786830]
 
-[node name="_CollisionShape3D_4" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/block0/_StaticBody3D_3" unique_id=1832713215]
-shape = SubResource("ConvexPolygonShape3D_peumg")
+[node name="_CollisionShape3D_4" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/block0/_StaticBody3D_3" unique_id=1683014959]
+shape = SubResource("ConvexPolygonShape3D_6bwmr")
 
-[node name="Block_0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=325909605]
+[node name="Block_0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=767338768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, -28)
 
-[node name="_MeshInstance3D_5" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0" unique_id=1591720691]
-mesh = SubResource("ArrayMesh_6bwmr")
+[node name="_MeshInstance3D_5" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0" unique_id=570283408]
+mesh = SubResource("ArrayMesh_hm4dn")
 
-[node name="_StaticBody3D_6" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0" unique_id=1030441773]
+[node name="_StaticBody3D_6" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0" unique_id=1580213695]
 
-[node name="_CollisionShape3D_7" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0/_StaticBody3D_6" unique_id=444781401]
-shape = SubResource("ConvexPolygonShape3D_lprfj")
+[node name="_CollisionShape3D_7" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_0/_StaticBody3D_6" unique_id=184121310]
+shape = SubResource("ConvexPolygonShape3D_8mnud")
 
-[node name="Block_1" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=689882444]
+[node name="Block_1" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1823513745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -2, -30)
 
-[node name="_MeshInstance3D_8" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1" unique_id=1776562253]
-mesh = SubResource("ArrayMesh_8mnud")
+[node name="_MeshInstance3D_8" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1" unique_id=1364320124]
+mesh = SubResource("ArrayMesh_535fp")
 
-[node name="_StaticBody3D_9" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1" unique_id=1122620716]
+[node name="_StaticBody3D_9" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1" unique_id=513670192]
 
-[node name="_CollisionShape3D_10" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1/_StaticBody3D_9" unique_id=1185208544]
-shape = SubResource("ConvexPolygonShape3D_5krau")
+[node name="_CollisionShape3D_10" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_1/_StaticBody3D_9" unique_id=679532258]
+shape = SubResource("ConvexPolygonShape3D_r4foi")
 
-[node name="Block_3" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1082945214]
+[node name="Block_3" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1917524283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, -34)
 
-[node name="_MeshInstance3D_11" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3" unique_id=1698691672]
-mesh = SubResource("ArrayMesh_r4foi")
+[node name="_MeshInstance3D_11" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3" unique_id=477719110]
+mesh = SubResource("ArrayMesh_j2ft3")
 
-[node name="_StaticBody3D_12" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3" unique_id=355728617]
+[node name="_StaticBody3D_12" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3" unique_id=1398437814]
 
-[node name="_CollisionShape3D_13" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3/_StaticBody3D_12" unique_id=923965930]
-shape = SubResource("ConvexPolygonShape3D_4bd7v")
+[node name="_CollisionShape3D_13" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_3/_StaticBody3D_12" unique_id=1745124551]
+shape = SubResource("ConvexPolygonShape3D_l77gq")
 
-[node name="Block_2" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=1632898843]
+[node name="Block_2" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=324647657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -2, -40)
 
-[node name="_MeshInstance3D_14" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2" unique_id=717041388]
-mesh = SubResource("ArrayMesh_l77gq")
+[node name="_MeshInstance3D_14" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2" unique_id=2129674434]
+mesh = SubResource("ArrayMesh_ir2un")
 
-[node name="_StaticBody3D_15" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2" unique_id=832615137]
+[node name="_StaticBody3D_15" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2" unique_id=1475182412]
 
-[node name="_CollisionShape3D_16" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2/_StaticBody3D_15" unique_id=1421415835]
-shape = SubResource("ConvexPolygonShape3D_k55a0")
+[node name="_CollisionShape3D_16" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/Block_2/_StaticBody3D_15" unique_id=2091614149]
+shape = SubResource("ConvexPolygonShape3D_kbklm")
 
-[node name="EndAreaBlock_5" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=589795732]
+[node name="EndAreaBlock_5" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D" unique_id=2061084818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2, -60)
 
-[node name="Block_6" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=387994304]
+[node name="Block_6" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=874692007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
 
-[node name="_MeshInstance3D_17" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6" unique_id=1730952079]
-mesh = SubResource("ArrayMesh_kbklm")
+[node name="_MeshInstance3D_17" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6" unique_id=1525358000]
+mesh = SubResource("ArrayMesh_o6drb")
 
-[node name="_StaticBody3D_18" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6" unique_id=1006160462]
+[node name="_StaticBody3D_18" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6" unique_id=4014929]
 
-[node name="_CollisionShape3D_19" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6/_StaticBody3D_18" unique_id=165979151]
-shape = SubResource("ConvexPolygonShape3D_rfdq4")
+[node name="_CollisionShape3D_19" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_6/_StaticBody3D_18" unique_id=809344292]
+shape = SubResource("ConvexPolygonShape3D_8ogv7")
 
-[node name="Block_7" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=370000744]
+[node name="Block_7" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=2051097949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 7)
 
-[node name="_MeshInstance3D_20" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7" unique_id=1766913054]
-mesh = SubResource("ArrayMesh_8ogv7")
+[node name="_MeshInstance3D_20" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7" unique_id=2094553223]
+mesh = SubResource("ArrayMesh_3eqth")
 
-[node name="_StaticBody3D_21" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7" unique_id=1952044548]
+[node name="_StaticBody3D_21" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7" unique_id=312591173]
 
-[node name="_CollisionShape3D_22" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7/_StaticBody3D_21" unique_id=1608193107]
-shape = SubResource("ConvexPolygonShape3D_khbp3")
+[node name="_CollisionShape3D_22" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_7/_StaticBody3D_21" unique_id=822198972]
+shape = SubResource("ConvexPolygonShape3D_20dtx")
 
-[node name="Block_8" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=517065305]
+[node name="Block_8" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=316081711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 7)
 
-[node name="_MeshInstance3D_23" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8" unique_id=1444457677]
-mesh = SubResource("ArrayMesh_20dtx")
+[node name="_MeshInstance3D_23" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8" unique_id=254735807]
+mesh = SubResource("ArrayMesh_3tvrx")
 
-[node name="_StaticBody3D_24" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8" unique_id=1439547760]
+[node name="_StaticBody3D_24" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8" unique_id=1950696704]
 
-[node name="_CollisionShape3D_25" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8/_StaticBody3D_24" unique_id=2070846178]
-shape = SubResource("ConvexPolygonShape3D_wfcfp")
+[node name="_CollisionShape3D_25" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_8/_StaticBody3D_24" unique_id=2008804028]
+shape = SubResource("ConvexPolygonShape3D_uqoaf")
 
-[node name="Block_0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=1148600743]
+[node name="Block_0" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=500683501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 7)
 
-[node name="_MeshInstance3D_26" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0" unique_id=1051050767]
-mesh = SubResource("ArrayMesh_uqoaf")
+[node name="_MeshInstance3D_26" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0" unique_id=1951769307]
+mesh = SubResource("ArrayMesh_n1n3g")
 
-[node name="_StaticBody3D_27" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0" unique_id=295561990]
+[node name="_StaticBody3D_27" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0" unique_id=108488290]
 
-[node name="_CollisionShape3D_28" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0/_StaticBody3D_27" unique_id=683383387]
-shape = SubResource("ConvexPolygonShape3D_k2yeq")
+[node name="_CollisionShape3D_28" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_0/_StaticBody3D_27" unique_id=591300443]
+shape = SubResource("ConvexPolygonShape3D_hao81")
 
-[node name="Block_1" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=2014520321]
+[node name="Block_1" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=803818616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 7)
 
-[node name="_MeshInstance3D_29" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1" unique_id=1318269925]
-mesh = SubResource("ArrayMesh_hao81")
+[node name="_MeshInstance3D_29" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1" unique_id=1579163471]
+mesh = SubResource("ArrayMesh_43fus")
 
-[node name="_StaticBody3D_30" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1" unique_id=1042195108]
+[node name="_StaticBody3D_30" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1" unique_id=1801873473]
 
-[node name="_CollisionShape3D_31" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1/_StaticBody3D_30" unique_id=400234078]
-shape = SubResource("ConvexPolygonShape3D_spt13")
+[node name="_CollisionShape3D_31" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_1/_StaticBody3D_30" unique_id=1827086606]
+shape = SubResource("ConvexPolygonShape3D_ddrfy")
 
-[node name="Block_4" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=683106609]
+[node name="Block_4" type="Node3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=46500775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)
 
-[node name="_MeshInstance3D_32" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4" unique_id=688939719]
-mesh = SubResource("ArrayMesh_ddrfy")
+[node name="_MeshInstance3D_32" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4" unique_id=830684490]
+mesh = SubResource("ArrayMesh_j27bf")
 
-[node name="_StaticBody3D_33" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4" unique_id=631325785]
+[node name="_StaticBody3D_33" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4" unique_id=1837232159]
 
-[node name="_CollisionShape3D_34" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4/_StaticBody3D_33" unique_id=646124399]
-shape = SubResource("ConvexPolygonShape3D_nop8h")
+[node name="_CollisionShape3D_34" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/Block_4/_StaticBody3D_33" unique_id=42984061]
+shape = SubResource("ConvexPolygonShape3D_q1dd8")
 
-[node name="_MeshInstance3D_35" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=297282734]
-mesh = SubResource("ArrayMesh_q1dd8")
+[node name="_MeshInstance3D_35" type="MeshInstance3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=834230799]
+mesh = SubResource("ArrayMesh_juxng")
 
-[node name="_StaticBody3D_36" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=1401461107]
+[node name="_StaticBody3D_36" type="StaticBody3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5" unique_id=1338492814]
 
-[node name="_CollisionShape3D_37" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/_StaticBody3D_36" unique_id=163839428]
-shape = SubResource("ConvexPolygonShape3D_36w57")
+[node name="_CollisionShape3D_37" type="CollisionShape3D" parent="Level1PlatformNode3D/PlatformNode3D/EndAreaBlock_5/_StaticBody3D_36" unique_id=2050038224]
+shape = SubResource("ConvexPolygonShape3D_nhwp6")
 
-[node name="InvisibleFloorStaticBody3D" type="StaticBody3D" parent="." unique_id=1922830345]
+[node name="Level1Room" type="Node3D" parent="." unique_id=194867890 instance=ExtResource("8_vkgcw")]
+
+[node name="InvisibleFloorStaticBody3D" type="StaticBody3D" parent="." unique_id=1491414820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -29.486)
 visible = false
 metadata/_edit_group_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="InvisibleFloorStaticBody3D" unique_id=1925458525]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InvisibleFloorStaticBody3D" unique_id=67057462]
 mesh = SubResource("BoxMesh_fa41f")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InvisibleFloorStaticBody3D" unique_id=687709852]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InvisibleFloorStaticBody3D" unique_id=389421892]
 shape = SubResource("BoxShape3D_m1h5h")
 
 [connection signal="body_entered" from="respawn collision" to="player" method="_on_area_3d_body_entered"]
