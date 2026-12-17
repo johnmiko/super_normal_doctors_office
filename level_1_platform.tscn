@@ -1617,7 +1617,7 @@ mesh_vector_data = SubResource("Resource_kqyee")
 materials = Array[Material]([ExtResource("mat_jump")])
 
 [node name="EndAreaBlock_5" type="Node3D" parent="PlatformNode3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2, -57)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2, -60)
 script = ExtResource("1_svatf")
 mesh_vector_data = SubResource("Resource_kcwgo")
 materials = Array[Material]([ExtResource("mat_goal")])

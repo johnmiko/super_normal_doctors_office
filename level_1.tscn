@@ -24,8 +24,11 @@ func _process(delta):
 		var player = get_node(\"../player\")
 		var position = player.position
 		print(player.position)
-		var new_position = Vector3(position.x, 3, position.z)
+		# Respawn just above where they fell, but never past the goal's front
+		# edge (z = -47), so momentum can't carry them behind the goal.
+		var new_position = Vector3(clamp(position.x, -20, 20), 3, clamp(position.z, -46, -8))
 		player.position = new_position
+		player.velocity = Vector3.ZERO
 		print(player.position)
 		var invis_floor = get_node(\"../InvisibleFloorStaticBody3D/CollisionShape3D\")		
 		invis_floor.disabled = false   # enable
@@ -97,7 +100,7 @@ transform = Transform3D(10.5247, 1.27329e-11, -3.72529e-09, 2.91038e-11, 0.98829
 shape = SubResource("BoxShape3D_lktsm")
 
 [node name="FallAreaArea3D" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -55, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, -32)
 visible = false
 script = SubResource("GDScript_rukeu")
 metadata/_edit_group_ = true
@@ -112,7 +115,7 @@ shape = SubResource("BoxShape3D_t8j4e")
 script = SubResource("GDScript_ujcnl")
 
 [node name="ToLevel2Area3D2" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.8, -46.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.8, -49.5)
 script = SubResource("GDScript_4x0ig")
 metadata/_edit_group_ = true
 

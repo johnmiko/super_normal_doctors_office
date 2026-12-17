@@ -3,6 +3,8 @@ extends Control
 signal dialogue_finished
 
 @export_file("*.json") var d_file
+## Scene to load when the conversation ends. Leave empty to stay in the level.
+@export_file("*.tscn") var next_scene := "res://level_1.tscn"
 
 var dialogue = []
 var current_dialogue_id = 0
@@ -41,7 +43,8 @@ func next_script():
 		d_active = false
 		$NinePatchRect.visible = false
 		emit_signal("dialogue_finished")
-		get_tree().change_scene_to_file("res://level_1.tscn")
+		if next_scene != "":
+			get_tree().change_scene_to_file(next_scene)
 		return 
 		
 	$NinePatchRect/Name.text = dialogue[current_dialogue_id]["name"]

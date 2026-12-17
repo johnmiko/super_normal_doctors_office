@@ -26,15 +26,31 @@ Godot_v4.6.2-stable_win64_console.exe --path . --script res://tools/build_office
 This rebuilds the library and **overwrites `gridmap_sandbox.tscn`**, so save any
 level you paint under a different name.
 
-## Web build of Level 1
+## Levels
 
-The "Web - Level 1" export preset builds a browser version containing only level 1.
-The Cyclops add-on can't run in a browser, so level 1's platforms are first baked
-into plain meshes (`web_export/level_1_web.tscn`). After changing level 1, run:
+- **Level 0** (`level_0.tscn`, the start scene): hospital reception. Click the
+  receptionist to talk; the door marked EXAM ROOMS leads to level 1.
+- **Level 1** (`level_1.tscn`): the "hallway". The last jump is impossible on
+  purpose: you fall, get teleported back up, and an invisible floor lets you
+  walk to the goal.
+
+NPCs use `scripts/stickman_person.gd` (pick Standing or a sitting pose in the
+Inspector). Doors that change level use `scripts/door_to_scene.gd`.
+
+Art assets (`assets/`) are not in git. The VNB Low Poly Office Set and the
+stickman model are backed up in OneDrive. The stickman is CC-BY-4.0, so credit
+"Stickman Rig Animated 2" by Robloxian Costa (Sketchfab) wherever the game is shared.
+
+## Web build (levels 0 and 1)
+
+The "Web Demo" export preset builds a browser version containing level 0 and
+level 1. The Cyclops add-on can't run in a browser, so level 1's platforms are
+first baked into plain meshes (`web_export/level_1_web.tscn`). After changing
+level 1, run:
 
 ```
 Godot_v4.6.2-stable_win64_console.exe --headless --path . --script res://tools/bake_level1_web.gd
-Godot_v4.6.2-stable_win64_console.exe --headless --path . --export-release "Web - Level 1" build/web/index.html
+Godot_v4.6.2-stable_win64_console.exe --headless --path . --export-release "Web Demo" build/web/index.html
 ```
 
 Upload the contents of `build/web/` to any static host (itch.io, GitHub Pages, Netlify).

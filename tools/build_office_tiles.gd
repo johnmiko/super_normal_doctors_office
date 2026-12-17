@@ -26,12 +26,12 @@ func _initialize() -> void:
 
 func _run() -> void:
 	mats = {
-		"floor": _mat(Color(0.78, 0.80, 0.76)),
-		"floor_alt": _mat(Color(0.55, 0.70, 0.72)),
-		"wall": _mat(Color(0.90, 0.88, 0.80)),
-		"trim": _mat(Color(0.35, 0.40, 0.42)),
-		"ceiling": _mat(Color(0.96, 0.96, 0.94)),
-		"wood": _mat(Color(0.55, 0.38, 0.24)),
+		"floor": _mat(Color(0.86, 0.87, 0.85)),      # pale grey linoleum
+		"floor_alt": _mat(Color(0.72, 0.86, 0.80)),  # mint
+		"wall": _mat(Color(0.95, 0.96, 0.94)),       # clinic white
+		"trim": _mat(Color(0.55, 0.70, 0.78)),       # hospital blue
+		"ceiling": _mat(Color(0.97, 0.97, 0.96)),
+		"wood": _mat(Color(0.62, 0.48, 0.34)),
 		"glass": _glass_mat(),
 	}
 

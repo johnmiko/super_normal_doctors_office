@@ -4,10 +4,10 @@ extends SceneTree
 ## The Cyclops add-on builds its platform meshes at runtime and depends on
 ## editor-only classes, so it can't run in a web export. This bakes the
 ## generated meshes and collision shapes into plain Godot nodes. Re-run after
-## editing level 1, then export the "Web - Level 1" preset:
+## editing level 1, then export the "Web Demo" preset:
 ##
 ##   Godot_v4.6.2-stable_win64_console.exe --headless --path . --script res://tools/bake_level1_web.gd
-##   Godot_v4.6.2-stable_win64_console.exe --headless --path . --export-release "Web - Level 1" build/web/index.html
+##   Godot_v4.6.2-stable_win64_console.exe --headless --path . --export-release "Web Demo" build/web/index.html
 
 const SOURCE := "res://level_1.tscn"
 const PLATFORM_NODE := "Level1PlatformNode3D"
