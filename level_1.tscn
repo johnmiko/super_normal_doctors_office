@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dru60kpstsqwb"]
+[gd_scene load_steps=13 format=3 uid="uid://dru60kpstsqwb"]
 
 [ext_resource type="PackedScene" uid="uid://br01chminlckq" path="res://player.tscn" id="1_egysl"]
 [ext_resource type="Script" path="res://CollisionShape3D.gd" id="9_i2c6m"]
@@ -67,11 +67,8 @@ func _process(delta):
 	pass
 "
 
-[sub_resource type="BoxMesh" id="BoxMesh_5i256"]
-size = Vector3(3, 3, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_v6dmi"]
-size = Vector3(3, 3, 1)
+size = Vector3(9, 0.4, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fa41f"]
 size = Vector3(50, 1, 50)
@@ -115,12 +112,9 @@ shape = SubResource("BoxShape3D_t8j4e")
 script = SubResource("GDScript_ujcnl")
 
 [node name="ToLevel2Area3D2" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.8, -46.5)
 script = SubResource("GDScript_4x0ig")
 metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ToLevel2Area3D2"]
-mesh = SubResource("BoxMesh_5i256")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToLevel2Area3D2"]
 shape = SubResource("BoxShape3D_v6dmi")

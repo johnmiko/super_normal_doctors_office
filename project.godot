@@ -78,6 +78,10 @@ chat={
 ]
 }
 
+[physics]
+
+3d/default_gravity=11.0
+
 [shader_globals]
 
 sgt_player_position={
