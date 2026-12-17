@@ -19,6 +19,10 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _input(event):
+	# Browsers only allow mouse capture after a click, so re-capture on click.
+	if event is InputEventMouseButton and event.pressed \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if event is InputEventMouseMotion:
 		$Camera.rotation_degrees.x -= event.relative.y * sensivity
 		$Camera.rotation_degrees.x = clamp($Camera.rotation_degrees.x, -90, 90)
@@ -64,7 +68,26 @@ func _on_fall_area_area_3d_body_entered(body):
 func _on_to_level_2_area_3d_2_body_entered(body):
 	# This is not working, need to copy over the code from the receptionist
 	if body.name=="player":
-		get_tree().change_scene_to_file("res://level_2.tscn")
+		# The web demo ships only level 1, so end there if level 2 isn't packed.
+		if ResourceLoader.exists("res://level_2.tscn"):
+			get_tree().change_scene_to_file("res://level_2.tscn")
+		else:
+			_show_end_message()
+
+
+func _show_end_message():
+	if has_node("EndMessage"):
+		return
+	var layer = CanvasLayer.new()
+	layer.name = "EndMessage"
+	var label = Label.new()
+	label.text = "Thanks for playing Level 1!"
+	label.add_theme_font_size_override("font_size", 48)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	layer.add_child(label)
+	add_child(layer)
 
 
 

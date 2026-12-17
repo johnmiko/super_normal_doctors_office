@@ -25,3 +25,18 @@ Godot_v4.6.2-stable_win64_console.exe --path . --script res://tools/build_office
 
 This rebuilds the library and **overwrites `gridmap_sandbox.tscn`**, so save any
 level you paint under a different name.
+
+## Web build of Level 1
+
+The "Web - Level 1" export preset builds a browser version containing only level 1.
+The Cyclops add-on can't run in a browser, so level 1's platforms are first baked
+into plain meshes (`web_export/level_1_web.tscn`). After changing level 1, run:
+
+```
+Godot_v4.6.2-stable_win64_console.exe --headless --path . --script res://tools/bake_level1_web.gd
+Godot_v4.6.2-stable_win64_console.exe --headless --path . --export-release "Web - Level 1" build/web/index.html
+```
+
+Upload the contents of `build/web/` to any static host (itch.io, GitHub Pages, Netlify).
+It is single-threaded, so no special server headers are needed. The preset points at
+web templates in `C:/Users/johnm/ccode/godot_export_templates/4.6.2.stable/`.
