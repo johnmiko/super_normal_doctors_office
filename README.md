@@ -39,8 +39,10 @@ level you paint under a different name.
   wall. The second flight of stairs only exists while you look back the way
   you came. The room around it is `level_2_room.tscn`. The door loads level 3.
 - **Level 3** (`level_3.tscn`): rows of doors to choose between. Every door in
-  a row leads to the same next room. The last door goes to `level_4.tscn`,
-  which doesn't exist yet, so it shows an "under construction" message.
+  a row leads to the same next room. The last door loads level 4.
+- **Level 4** (`level_4.tscn`): the psych ward. Nobody talks yet: to give
+  someone a story, pick them under `People` and set their `dialogue_file` to a
+  JSON file like the ones in `dialogue/`. "Click to talk" then appears.
 - **Doctor's exam room** (`doctor_room.tscn`): not connected to anything for
   now. Click the doctor to talk (`dialogue/doctor_dialogue1.json`).
 
@@ -53,7 +55,7 @@ The characters (`characters/kenney/`) are Kenney's "Animated Characters
 Protagonists", CC0, and are in git. The other art (`assets/`: the VNB Low Poly
 Office Set) is not in git; it's backed up in OneDrive.
 
-## Web build (levels 0-3)
+## Web build (levels 0-4)
 
 The "Web Demo" export preset builds a browser version containing level 0 and
 level 1. The Cyclops add-on can't run in a browser, so level 1's platforms are

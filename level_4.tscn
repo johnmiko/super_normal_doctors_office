@@ -1,0 +1,1228 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Door_A.fbx" id="r1"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/FileCabinet_Small.fbx" id="r2"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Office_Desk_3.fbx" id="r3"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Computer_Monitor.fbx" id="r4"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Computer_Keyboard.fbx" id="r5"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Office_Files_A.fbx" id="r6"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/CoffeeCup_Filled.fbx" id="r7"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/FileCabinet_Standard.fbx" id="r8"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Clock.fbx" id="r9"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/AlcoholDisp_1.fbx" id="r10"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Wall_TV.fbx" id="r11"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Chair_A.fbx" id="r12"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/CoffeeTable.fbx" id="r13"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Table_Circular.fbx" id="r14"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Fruit_Plate.fbx" id="r15"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Bookshelf.fbx" id="r16"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/TrashBin.fbx" id="r17"]
+[ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Painting.fbx" id="r18"]
+[ext_resource type="Script" path="res://scripts/npc_chat.gd" id="r19"]
+[ext_resource type="Script" path="res://scripts/person.gd" id="r20"]
+[ext_resource type="PackedScene" path="res://dialogue/dialogue.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="r22"]
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.88, 0.91, 0.90, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.66, 0.80, 0.75, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="ceiling"]
+albedo_color = Color(0.97, 0.97, 0.97, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.55, 0.70, 0.78, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="rug"]
+albedo_color = Color(0.45, 0.72, 0.70, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="sheet"]
+albedo_color = Color(0.96, 0.97, 0.98, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.75, 0.79, 0.81, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="light"]
+albedo_color = Color(1, 1, 0.97, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 1, 0.95, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.93, 0.95, 0.95, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="person_shape"]
+radius = 0.3
+height = 1.7
+
+[sub_resource type="BoxShape3D" id="chair_shape"]
+size = Vector3(0.61, 1.11, 0.68)
+
+[sub_resource type="BoxShape3D" id="talk_shape"]
+size = Vector3(1.8, 2, 2)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("floor")
+size = Vector3(16.6, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(16.6, 0.5, 20)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("ceiling")
+size = Vector3(16.6, 0.3, 20)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(16.6, 0.3, 20)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("floor")
+size = Vector3(16.6, 0.5, 4.5)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(16.6, 0.5, 4.5)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = SubResource("ceiling")
+size = Vector3(16.6, 0.3, 4.5)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(16.6, 0.3, 4.5)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = SubResource("wall")
+size = Vector3(16, 3.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(16, 3.4, 0.3)
+
+[sub_resource type="BoxMesh" id="m6"]
+material = SubResource("wall")
+size = Vector3(16, 3.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="s6"]
+size = Vector3(16, 3.4, 0.3)
+
+[sub_resource type="BoxMesh" id="m7"]
+material = SubResource("wall")
+size = Vector3(0.3, 3.4, 24.8)
+
+[sub_resource type="BoxShape3D" id="s7"]
+size = Vector3(0.3, 3.4, 24.8)
+
+[sub_resource type="BoxMesh" id="m8"]
+material = SubResource("trim")
+size = Vector3(0.04, 0.25, 24.5)
+
+[sub_resource type="BoxMesh" id="m9"]
+material = SubResource("trim")
+size = Vector3(0.04, 0.15, 24.5)
+
+[sub_resource type="BoxMesh" id="m10"]
+material = SubResource("wall")
+size = Vector3(0.3, 3.4, 24.8)
+
+[sub_resource type="BoxShape3D" id="s10"]
+size = Vector3(0.3, 3.4, 24.8)
+
+[sub_resource type="BoxMesh" id="m11"]
+material = SubResource("trim")
+size = Vector3(0.04, 0.25, 24.5)
+
+[sub_resource type="BoxMesh" id="m12"]
+material = SubResource("trim")
+size = Vector3(0.04, 0.15, 24.5)
+
+[sub_resource type="BoxMesh" id="m13"]
+material = SubResource("trim")
+size = Vector3(16, 0.25, 0.04)
+
+[sub_resource type="BoxMesh" id="m14"]
+material = SubResource("trim")
+size = Vector3(16, 0.25, 0.04)
+
+[sub_resource type="BoxMesh" id="m15"]
+material = SubResource("light")
+size = Vector3(1.2, 0.06, 2.4)
+
+[sub_resource type="BoxMesh" id="m16"]
+material = SubResource("light")
+size = Vector3(1.2, 0.06, 2.4)
+
+[sub_resource type="BoxMesh" id="m17"]
+material = SubResource("light")
+size = Vector3(1.2, 0.06, 2.4)
+
+[sub_resource type="BoxMesh" id="m18"]
+material = SubResource("light")
+size = Vector3(1.2, 0.06, 2.4)
+
+[sub_resource type="BoxMesh" id="m19"]
+material = SubResource("wall")
+size = Vector3(16, 0.8, 0.2)
+
+[sub_resource type="BoxShape3D" id="s19"]
+size = Vector3(16, 0.8, 0.2)
+
+[sub_resource type="BoxMesh" id="m20"]
+material = SubResource("wall")
+size = Vector3(0.2, 2.6, 4.5)
+
+[sub_resource type="BoxShape3D" id="s20"]
+size = Vector3(0.2, 2.6, 4.5)
+
+[sub_resource type="BoxMesh" id="m21"]
+material = SubResource("wall")
+size = Vector3(0.2, 2.6, 4.5)
+
+[sub_resource type="BoxShape3D" id="s21"]
+size = Vector3(0.2, 2.6, 4.5)
+
+[sub_resource type="BoxMesh" id="m22"]
+material = SubResource("metal")
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxShape3D" id="s22"]
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxMesh" id="m23"]
+material = SubResource("sheet")
+size = Vector3(1.05, 0.21, 2.05)
+
+[sub_resource type="BoxMesh" id="m24"]
+material = SubResource("trim")
+size = Vector3(1.08, 0.04, 1.25)
+
+[sub_resource type="BoxMesh" id="m25"]
+material = SubResource("sheet")
+size = Vector3(0.7, 0.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="s26"]
+size = Vector3(0.27, 1.05, 0.6)
+
+[sub_resource type="BoxMesh" id="m27"]
+material = SubResource("metal")
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxShape3D" id="s27"]
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxMesh" id="m28"]
+material = SubResource("sheet")
+size = Vector3(1.05, 0.21, 2.05)
+
+[sub_resource type="BoxMesh" id="m29"]
+material = SubResource("trim")
+size = Vector3(1.08, 0.04, 1.25)
+
+[sub_resource type="BoxMesh" id="m30"]
+material = SubResource("sheet")
+size = Vector3(0.7, 0.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="s31"]
+size = Vector3(0.27, 1.05, 0.6)
+
+[sub_resource type="BoxMesh" id="m32"]
+material = SubResource("metal")
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxShape3D" id="s32"]
+size = Vector3(1.1, 0.45, 2.1)
+
+[sub_resource type="BoxMesh" id="m33"]
+material = SubResource("sheet")
+size = Vector3(1.05, 0.21, 2.05)
+
+[sub_resource type="BoxMesh" id="m34"]
+material = SubResource("trim")
+size = Vector3(1.08, 0.04, 1.25)
+
+[sub_resource type="BoxMesh" id="m35"]
+material = SubResource("sheet")
+size = Vector3(0.7, 0.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="s36"]
+size = Vector3(0.27, 1.05, 0.6)
+
+[sub_resource type="BoxShape3D" id="s37"]
+size = Vector3(2.37, 0.95, 0.75)
+
+[sub_resource type="BoxShape3D" id="s38"]
+size = Vector3(0.57, 1.05, 0.53)
+
+[sub_resource type="BoxMesh" id="m39"]
+material = SubResource("rug")
+size = Vector3(3, 0.02, 3.6)
+
+[sub_resource type="BoxShape3D" id="s40"]
+size = Vector3(1.46, 0.51, 0.63)
+
+[sub_resource type="BoxMesh" id="m41"]
+material = SubResource("rug")
+size = Vector3(3.2, 0.02, 3.2)
+
+[sub_resource type="BoxShape3D" id="s42"]
+size = Vector3(0.72, 0.95, 0.75)
+
+[sub_resource type="BoxShape3D" id="s43"]
+size = Vector3(1.16, 2.05, 0.64)
+
+[sub_resource type="BoxShape3D" id="s44"]
+size = Vector3(0.36, 0.63, 0.31)
+
+[node name="Level4" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.25, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Floor"]
+mesh = SubResource("m1")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Floor"]
+shape = SubResource("s1")
+
+[node name="Ceiling" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.55, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Ceiling"]
+mesh = SubResource("m2")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Ceiling"]
+shape = SubResource("s2")
+
+[node name="FloorBeds" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.25, -22.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/FloorBeds"]
+mesh = SubResource("m3")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/FloorBeds"]
+shape = SubResource("s3")
+
+[node name="CeilingBeds" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.55, -22.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/CeilingBeds"]
+mesh = SubResource("m4")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/CeilingBeds"]
+shape = SubResource("s4")
+
+[node name="WallSouth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.7, 0.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallSouth"]
+mesh = SubResource("m5")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallSouth"]
+shape = SubResource("s5")
+
+[node name="WallNorth" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.7, -24.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallNorth"]
+mesh = SubResource("m6")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallNorth"]
+shape = SubResource("s6")
+
+[node name="WallWest" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.15, 1.7, -12.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallWest"]
+mesh = SubResource("m7")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallWest"]
+shape = SubResource("s7")
+
+[node name="SkirtingWest" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.98, 0.125, -12.25)
+mesh = SubResource("m8")
+
+[node name="RailWest" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.98, 1.1, -12.25)
+mesh = SubResource("m9")
+
+[node name="WallEast" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.15, 1.7, -12.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallEast"]
+mesh = SubResource("m10")
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallEast"]
+shape = SubResource("s10")
+
+[node name="SkirtingEast" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.98, 0.125, -12.25)
+mesh = SubResource("m11")
+
+[node name="RailEast" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.98, 1.1, -12.25)
+mesh = SubResource("m12")
+
+[node name="SkirtingSouth" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.125, -0.02)
+mesh = SubResource("m13")
+
+[node name="SkirtingNorth" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.125, -24.48)
+mesh = SubResource("m14")
+
+[node name="EntranceDoor" parent="Room" instance=ExtResource("r1")]
+transform = Transform3D(-1.2371134, 0, 0, 0, 1.1881188, 0, 0, 0, -1, 0.6, 0, -0.03)
+
+[node name="EntranceSign" type="Label3D" parent="Room"]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 0, 2.65, -0.04)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "THE DOOR"
+font_size = 80
+outline_size = 0
+
+[node name="Panel1" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 3.38, -5)
+mesh = SubResource("m15")
+
+[node name="Light1" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 2.5, -5)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.9
+omni_range = 11.0
+
+[node name="Panel2" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 3.38, -5)
+mesh = SubResource("m16")
+
+[node name="Light2" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 2.5, -5)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.9
+omni_range = 11.0
+
+[node name="Panel3" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 3.38, -14)
+mesh = SubResource("m17")
+
+[node name="Light3" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 2.5, -14)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.9
+omni_range = 11.0
+
+[node name="Panel4" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 3.38, -14)
+mesh = SubResource("m18")
+
+[node name="Light4" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 2.5, -14)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.9
+omni_range = 11.0
+
+[node name="Bedrooms" type="Node3D" parent="."]
+
+[node name="Header" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3, -20.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Header"]
+mesh = SubResource("m19")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Header"]
+shape = SubResource("s19")
+
+[node name="WardSign" type="Label3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3, -19.98)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "PSYCH WARD"
+font_size = 110
+outline_size = 0
+
+[node name="Divider1" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.67, 1.3, -22.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Divider1"]
+mesh = SubResource("m20")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Divider1"]
+shape = SubResource("s20")
+
+[node name="Divider2" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.67, 1.3, -22.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Divider2"]
+mesh = SubResource("m21")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Divider2"]
+shape = SubResource("s21")
+
+[node name="Bed1Frame" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 0.225, -23.35)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Bed1Frame"]
+mesh = SubResource("m22")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Bed1Frame"]
+shape = SubResource("s22")
+
+[node name="Bed1Mattress" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 0.555, -23.35)
+mesh = SubResource("m23")
+
+[node name="Bed1Blanket" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 0.665, -22.9)
+mesh = SubResource("m24")
+
+[node name="Bed1Pillow" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 0.72, -24.1)
+mesh = SubResource("m25")
+
+[node name="Cabinet1" parent="Bedrooms" instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.23, 0, -24.15)
+
+[node name="Collision" type="StaticBody3D" parent="Bedrooms/Cabinet1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Cabinet1/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.525, 0)
+shape = SubResource("s26")
+
+[node name="RoomSign1" type="Label3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 2.45, -24.47)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "ROOM 1"
+font_size = 64
+outline_size = 0
+
+[node name="Light1" type="OmniLight3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.33, 2.4, -22)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="Bed2Frame" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.225, -23.35)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Bed2Frame"]
+mesh = SubResource("m27")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Bed2Frame"]
+shape = SubResource("s27")
+
+[node name="Bed2Mattress" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -23.35)
+mesh = SubResource("m28")
+
+[node name="Bed2Blanket" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.665, -22.9)
+mesh = SubResource("m29")
+
+[node name="Bed2Pillow" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.72, -24.1)
+mesh = SubResource("m30")
+
+[node name="Cabinet2" parent="Bedrooms" instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.1, 0, -24.15)
+
+[node name="Collision" type="StaticBody3D" parent="Bedrooms/Cabinet2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Cabinet2/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.525, 0)
+shape = SubResource("s31")
+
+[node name="RoomSign2" type="Label3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.45, -24.47)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "ROOM 2"
+font_size = 64
+outline_size = 0
+
+[node name="Light2" type="OmniLight3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.4, -22)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="Bed3Frame" type="StaticBody3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 0.225, -23.35)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bedrooms/Bed3Frame"]
+mesh = SubResource("m32")
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Bed3Frame"]
+shape = SubResource("s32")
+
+[node name="Bed3Mattress" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 0.555, -23.35)
+mesh = SubResource("m33")
+
+[node name="Bed3Blanket" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 0.665, -22.9)
+mesh = SubResource("m34")
+
+[node name="Bed3Pillow" type="MeshInstance3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 0.72, -24.1)
+mesh = SubResource("m35")
+
+[node name="Cabinet3" parent="Bedrooms" instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.43, 0, -24.15)
+
+[node name="Collision" type="StaticBody3D" parent="Bedrooms/Cabinet3"]
+
+[node name="Shape" type="CollisionShape3D" parent="Bedrooms/Cabinet3/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.525, 0)
+shape = SubResource("s36")
+
+[node name="RoomSign3" type="Label3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 2.45, -24.47)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "ROOM 3"
+font_size = 64
+outline_size = 0
+
+[node name="Light3" type="OmniLight3D" parent="Bedrooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.33, 2.4, -22)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="NurseStation" type="Node3D" parent="."]
+
+[node name="Desk" parent="NurseStation" instance=ExtResource("r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -4.6)
+
+[node name="Collision" type="StaticBody3D" parent="NurseStation/Desk"]
+
+[node name="Shape" type="CollisionShape3D" parent="NurseStation/Desk/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s37")
+
+[node name="Monitor" parent="NurseStation" instance=ExtResource("r4")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 4.7, 0.95, -4.7)
+
+[node name="Keyboard" parent="NurseStation" instance=ExtResource("r5")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 4.7, 0.95, -4.95)
+
+[node name="Files" parent="NurseStation" instance=ExtResource("r6")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 6.2, 0.95, -4.6)
+
+[node name="Coffee" parent="NurseStation" instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.5, 0.95, -4.7)
+
+[node name="FilingCabinet" parent="NurseStation" instance=ExtResource("r8")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 7.6, 0, -7)
+
+[node name="Collision" type="StaticBody3D" parent="NurseStation/FilingCabinet"]
+
+[node name="Shape" type="CollisionShape3D" parent="NurseStation/FilingCabinet/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.525, 0)
+shape = SubResource("s38")
+
+[node name="Sign" type="Label3D" parent="NurseStation"]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 7.96, 2.3, -5.4)
+pixel_size = 0.004
+modulate = Color(0.12, 0.27, 0.42, 1)
+text = "NURSES"
+font_size = 80
+outline_size = 0
+
+[node name="Clock" parent="NurseStation" instance=ExtResource("r9")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 7.95, 2.8, -5.4)
+
+[node name="Sanitizer" parent="NurseStation" instance=ExtResource("r10")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 7.93, 1.4, -3.2)
+
+[node name="TVArea" type="Node3D" parent="."]
+
+[node name="TV" parent="TVArea" instance=ExtResource("r11")]
+transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -7.94, 1.9, -5)
+
+[node name="Rug" type="MeshInstance3D" parent="TVArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 0.01, -5)
+mesh = SubResource("m39")
+
+[node name="Chair1" parent="TVArea" instance=ExtResource("r12")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -4.9, 0, -3.9)
+
+[node name="Collision" type="StaticBody3D" parent="TVArea/Chair1"]
+
+[node name="Shape" type="CollisionShape3D" parent="TVArea/Chair1/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair2" parent="TVArea" instance=ExtResource("r12")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -4.9, 0, -5)
+
+[node name="Collision" type="StaticBody3D" parent="TVArea/Chair2"]
+
+[node name="Shape" type="CollisionShape3D" parent="TVArea/Chair2/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair3" parent="TVArea" instance=ExtResource("r12")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -4.9, 0, -6.1)
+
+[node name="Collision" type="StaticBody3D" parent="TVArea/Chair3"]
+
+[node name="Shape" type="CollisionShape3D" parent="TVArea/Chair3/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="CoffeeTable" parent="TVArea" instance=ExtResource("r13")]
+transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -6.5, 0, -5)
+
+[node name="Collision" type="StaticBody3D" parent="TVArea/CoffeeTable"]
+
+[node name="Shape" type="CollisionShape3D" parent="TVArea/CoffeeTable/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.255, 0)
+shape = SubResource("s40")
+
+[node name="GroupCircle" type="Node3D" parent="."]
+
+[node name="Rug" type="MeshInstance3D" parent="GroupCircle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.01, -12)
+mesh = SubResource("m41")
+
+[node name="Chair1" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(-0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, -0.86603, 0.95, 0, -10.355)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair1"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair1/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair2" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(-1.837e-16, 0, -1, 0, 1, 0, 1, 0, -1.837e-16, 1.9, 0, -12)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair2"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair2/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair3" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, 0.95, 0, -13.645)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair3"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair3/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair4" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -0.95, 0, -13.645)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair4"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair4/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair5" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(3.0616e-16, 0, 1, 0, 1, 0, -1, 0, 3.0616e-16, -1.9, 0, -12)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair5"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair5/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair6" parent="GroupCircle" instance=ExtResource("r12")]
+transform = Transform3D(-0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, -0.86603, -0.95, 0, -10.355)
+
+[node name="Collision" type="StaticBody3D" parent="GroupCircle/Chair6"]
+
+[node name="Shape" type="CollisionShape3D" parent="GroupCircle/Chair6/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Corner" type="Node3D" parent="."]
+
+[node name="Table" parent="Corner" instance=ExtResource("r14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, -15)
+
+[node name="Collision" type="StaticBody3D" parent="Corner/Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Corner/Table/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s42")
+
+[node name="Chair1" parent="Corner" instance=ExtResource("r12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, -15.95)
+
+[node name="Collision" type="StaticBody3D" parent="Corner/Chair1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Corner/Chair1/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Chair2" parent="Corner" instance=ExtResource("r12")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 5.8, 0, -14.05)
+
+[node name="Collision" type="StaticBody3D" parent="Corner/Chair2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Corner/Chair2/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.555, -0.05)
+shape = SubResource("chair_shape")
+
+[node name="Fruit" parent="Corner" instance=ExtResource("r15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0.95, -15)
+
+[node name="Bookshelf" parent="Corner" instance=ExtResource("r16")]
+transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -7.6, 0, -12)
+
+[node name="Collision" type="StaticBody3D" parent="Corner/Bookshelf"]
+
+[node name="Shape" type="CollisionShape3D" parent="Corner/Bookshelf/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.025, 0)
+shape = SubResource("s43")
+
+[node name="Bin" parent="Corner" instance=ExtResource("r17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.6, 0, -17.5)
+
+[node name="Collision" type="StaticBody3D" parent="Corner/Bin"]
+
+[node name="Shape" type="CollisionShape3D" parent="Corner/Bin/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.315, 0)
+shape = SubResource("s44")
+
+[node name="Painting" parent="Corner" instance=ExtResource("r18")]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 7.96, 1.9, -12)
+
+[node name="Painting2" parent="Corner" instance=ExtResource("r18")]
+transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -7.96, 1.9, -16.5)
+
+[node name="People" type="Node3D" parent="."]
+
+[node name="Nurse" type="Node3D" parent="People"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -5.5)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Nurse"]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, -0, 0, 1.12, 0, 0, 0)
+script = ExtResource("r20")
+body = 1
+skin = 3
+pose = 0
+
+[node name="Collision" type="StaticBody3D" parent="People/Nurse"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Nurse/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.85, 0)
+shape = SubResource("person_shape")
+
+[node name="TalkZone" type="Area3D" parent="People/Nurse"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Nurse/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Nurse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Nurse"]
+
+[node name="Dialogue" parent="People/Nurse/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="TVWatcher1" type="Node3D" parent="People"]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -4.9, 0, -3.9)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/TVWatcher1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 0
+skin = 4
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/TVWatcher1"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/TVWatcher1/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/TVWatcher1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/TVWatcher1"]
+
+[node name="Dialogue" parent="People/TVWatcher1/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="TVWatcher2" type="Node3D" parent="People"]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -4.9, 0, -6.1)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/TVWatcher2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 3
+skin = 0
+pose = 3
+
+[node name="TalkZone" type="Area3D" parent="People/TVWatcher2"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/TVWatcher2/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/TVWatcher2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/TVWatcher2"]
+
+[node name="Dialogue" parent="People/TVWatcher2/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Group1" type="Node3D" parent="People"]
+transform = Transform3D(-0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, -0.86603, 0.95, 0, -10.355)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Group1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 2
+skin = 1
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/Group1"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Group1/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Group1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Group1"]
+
+[node name="Dialogue" parent="People/Group1/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Group2" type="Node3D" parent="People"]
+transform = Transform3D(-1.837e-16, 0, -1, 0, 1, 0, 1, 0, -1.837e-16, 1.9, 0, -12)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Group2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 1
+skin = 3
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/Group2"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Group2/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Group2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Group2"]
+
+[node name="Dialogue" parent="People/Group2/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Group3" type="Node3D" parent="People"]
+transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, 0.95, 0, -13.645)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Group3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 0
+skin = 0
+pose = 2
+
+[node name="TalkZone" type="Area3D" parent="People/Group3"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Group3/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Group3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Group3"]
+
+[node name="Dialogue" parent="People/Group3/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Group4" type="Node3D" parent="People"]
+transform = Transform3D(3.0616e-16, 0, 1, 0, 1, 0, -1, 0, 3.0616e-16, -1.9, 0, -12)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Group4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 3
+skin = 4
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/Group4"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Group4/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Group4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Group4"]
+
+[node name="Dialogue" parent="People/Group4/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Group5" type="Node3D" parent="People"]
+transform = Transform3D(-0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, -0.86603, -0.95, 0, -10.355)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Group5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 0
+skin = 2
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/Group5"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Group5/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Group5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Group5"]
+
+[node name="Dialogue" parent="People/Group5/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="FruitGuest" type="Node3D" parent="People"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, -15.95)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/FruitGuest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 2
+skin = 0
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/FruitGuest"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/FruitGuest/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/FruitGuest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/FruitGuest"]
+
+[node name="Dialogue" parent="People/FruitGuest/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="WallStarer" type="Node3D" parent="People"]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -7.3, 0, -16.5)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/WallStarer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 0
+skin = 2
+pose = 0
+
+[node name="Collision" type="StaticBody3D" parent="People/WallStarer"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/WallStarer/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.85, 0)
+shape = SubResource("person_shape")
+
+[node name="TalkZone" type="Area3D" parent="People/WallStarer"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/WallStarer/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/WallStarer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/WallStarer"]
+
+[node name="Dialogue" parent="People/WallStarer/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="BedSitter" type="Node3D" parent="People"]
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 5, 0, -22.8)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/BedSitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 1
+skin = 2
+pose = 1
+
+[node name="TalkZone" type="Area3D" parent="People/BedSitter"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/BedSitter/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/BedSitter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/BedSitter"]
+
+[node name="Dialogue" parent="People/BedSitter/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="Wanderer" type="Node3D" parent="People"]
+transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, 2.2, 0, -17.6)
+script = ExtResource("r19")
+dialogue_file = ""
+dialogue_path = NodePath("UI/Dialogue")
+
+[node name="Person" type="Node3D" parent="People/Wanderer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+script = ExtResource("r20")
+body = 0
+skin = 4
+pose = 0
+
+[node name="Collision" type="StaticBody3D" parent="People/Wanderer"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Wanderer/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.85, 0)
+shape = SubResource("person_shape")
+
+[node name="TalkZone" type="Area3D" parent="People/Wanderer"]
+
+[node name="Shape" type="CollisionShape3D" parent="People/Wanderer/TalkZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 1)
+shape = SubResource("talk_shape")
+
+[node name="Hint" type="Label3D" parent="People/Wanderer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0.2)
+visible = false
+pixel_size = 0.004
+billboard = 1
+text = "Click to talk"
+font_size = 40
+
+[node name="UI" type="CanvasLayer" parent="People/Wanderer"]
+
+[node name="Dialogue" parent="People/Wanderer/UI" instance=ExtResource("r21")]
+next_scene = ""
+
+[node name="player" parent="." instance=ExtResource("r22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.3, -1.3)
+
+[node name="Camera" type="Camera3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+current = true
+fov = 85.0

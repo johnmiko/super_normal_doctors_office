@@ -3,6 +3,7 @@ extends Node3D
 ## press the "chat" action (left click). Shows the Hint (Label3D child) while
 ## the player is close enough.
 
+## Leave empty for someone who has nothing to say yet.
 @export_file("*.json") var dialogue_file := "res://dialogue/reception_dialogue1.json"
 @export var dialogue_path: NodePath
 ## Start talking by itself the first time the player walks up, without a click.
@@ -21,7 +22,8 @@ func _ready() -> void:
 
 
 func _set_near(near: bool) -> void:
-	_player_near = near
+	_player_near = near and dialogue_file != ""
+	near = _player_near
 	$Hint.visible = near and not _talking
 	if near and greet_on_first_approach and not _greeted:
 		_start_talking()
@@ -29,6 +31,7 @@ func _set_near(near: bool) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _player_near and not _talking and event.is_action_pressed("chat"):
+		get_viewport().set_input_as_handled()  # only one person answers a click
 		_start_talking()
 
 
