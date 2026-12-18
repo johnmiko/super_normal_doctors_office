@@ -432,7 +432,7 @@ light_energy = 1.0
 omni_range = 25.0
 
 [node name="EntranceDoor" type="Node3D" parent="."]
-transform = Transform3D(-1.2, 0, 0, 0, 2.4, 0, 0, 0, -1, 1.1, -1, -0.03)
+transform = Transform3D(-1.2371134, 0, 0, 0, 1.1881188, 0, 0, 0, -1, 1.1, -1, -0.03)
 
 [node name="Door_A" parent="EntranceDoor" instance=ExtResource("1_door")]
 

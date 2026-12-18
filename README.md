@@ -33,7 +33,10 @@ level you paint under a different name.
 - **Level 1** (`level_1.tscn`): the "hallway". The last jump is impossible on
   purpose: you fall, get teleported back up, and an invisible floor lets you
   walk to the goal. The room around it is `level_1_room.tscn`; its floor is
-  below the teleport trigger, so you never land on it.
+  below the teleport trigger, so you never land on it. Landing on the goal
+  floor loads level 2.
+- **Level 2** (`level_2.tscn`): the doctor's exam room. Click the doctor to
+  talk (`dialogue/doctor_dialogue1.json`).
 
 People use `scripts/person.gd`: add a Node3D, attach the script, then pick a
 body, skin and pose (standing, sitting, arms forward, arms up) in the
@@ -43,7 +46,7 @@ The characters (`characters/kenney/`) are Kenney's "Animated Characters
 Protagonists", CC0, and are in git. The other art (`assets/`: the VNB Low Poly
 Office Set) is not in git; it's backed up in OneDrive.
 
-## Web build (levels 0 and 1)
+## Web build (levels 0-2)
 
 The "Web Demo" export preset builds a browser version containing level 0 and
 level 1. The Cyclops add-on can't run in a browser, so level 1's platforms are
