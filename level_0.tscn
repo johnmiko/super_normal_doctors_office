@@ -269,6 +269,7 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2.7)
 script = ExtResource("9_6xchq")
 dialogue_path = NodePath("UI/Dialogue")
+greet_on_first_approach = true
 
 [node name="Person" type="Node3D" parent="Reception/Receptionist" unique_id=2126374429]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 0, 0, 0)

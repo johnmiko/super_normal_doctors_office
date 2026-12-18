@@ -1,5 +1,5 @@
 [
-	{"name": "Receptionist", "text": "Welcome to Super Normal Doctor's Office!"},	
+	{"name": "Receptionist", "text": "Hi, welcome to Super Normal Doctor's Office!"},	
 	{"name": "Player", "text": "Hello! Pretty sure I'm about to die, can I see a doctor?"},
 	{"name": "Receptionist", "text": "Yeah of course, that'll be a million dollars"},
 	{"name": "Player", "text": "...waaaa"},

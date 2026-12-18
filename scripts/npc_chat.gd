@@ -5,9 +5,12 @@ extends Node3D
 
 @export_file("*.json") var dialogue_file := "res://dialogue/reception_dialogue1.json"
 @export var dialogue_path: NodePath
+## Start talking by itself the first time the player walks up, without a click.
+@export var greet_on_first_approach := false
 
 var _player_near := false
 var _talking := false
+var _greeted := false
 
 
 func _ready() -> void:
@@ -20,10 +23,17 @@ func _ready() -> void:
 func _set_near(near: bool) -> void:
 	_player_near = near
 	$Hint.visible = near and not _talking
+	if near and greet_on_first_approach and not _greeted:
+		_start_talking()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _player_near and not _talking and event.is_action_pressed("chat"):
-		_talking = true
-		$Hint.visible = false
-		get_node(dialogue_path).start(dialogue_file)
+		_start_talking()
+
+
+func _start_talking() -> void:
+	_greeted = true
+	_talking = true
+	$Hint.visible = false
+	get_node(dialogue_path).start(dialogue_file)

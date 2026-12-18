@@ -28,8 +28,8 @@ level you paint under a different name.
 
 ## Levels
 
-- **Level 0** (`level_0.tscn`, the start scene): hospital reception. Click the
-  receptionist to talk; the door marked EXAM ROOMS leads to level 1.
+- **Level 0** (`level_0.tscn`, the start scene): hospital reception. The
+  receptionist greets you when you first reach the desk (click to talk again); the door marked EXAM ROOMS leads to level 1.
 - **Level 1** (`level_1.tscn`): the "hallway". The last jump is impossible on
   purpose: you fall, get teleported back up, and an invisible floor lets you
   walk to the goal. The room around it is `level_1_room.tscn`; its floor is
