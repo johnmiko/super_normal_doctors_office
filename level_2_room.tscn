@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://assets/VNB Low Poly Office Set Updated/FBX/Separated/Door_A.fbx" id="door"]
+[ext_resource type="Script" path="res://scripts/door_to_scene.gd" id="door_script"]
 
 [sub_resource type="StandardMaterial3D" id="wall"]
 albedo_color = Color(0.88, 0.91, 0.90, 1)
@@ -159,7 +160,21 @@ size = Vector3(2.4, 0.1, 6)
 material = SubResource("light")
 size = Vector3(2.4, 0.1, 6)
 
-[node name="Level3Room" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.08, 0.1, 1)
+
+[sub_resource type="QuadMesh" id="goal_dark"]
+material = SubResource("dark")
+size = Vector2(0.97, 2.02)
+
+[sub_resource type="BoxShape3D" id="goal_near"]
+size = Vector3(2.4, 2, 2.4)
+
+[sub_resource type="BoxShape3D" id="goal_through"]
+size = Vector3(0.8, 2, 0.1)
+
+[node name="Level2Room" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -369,8 +384,32 @@ text = "HALLWAY"
 font_size = 96
 outline_size = 0
 
-[node name="GoalDoor" parent="." instance=ExtResource("door")]
+[node name="GoalDoor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -24.48)
+script = ExtResource("door_script")
+target_scene = "res://level_3.tscn"
+web_target_scene = ""
+open_time = 0.3
+
+[node name="Hinge" type="Node3D" parent="GoalDoor"]
+
+[node name="Door_A" parent="GoalDoor/Hinge" instance=ExtResource("door")]
+
+[node name="Dark" type="MeshInstance3D" parent="GoalDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 1.01, -0.015)
+mesh = SubResource("goal_dark")
+
+[node name="Proximity" type="Area3D" parent="GoalDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 1, 1.2)
+
+[node name="Shape" type="CollisionShape3D" parent="GoalDoor/Proximity"]
+shape = SubResource("goal_near")
+
+[node name="Threshold" type="Area3D" parent="GoalDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 1, 0.1)
+
+[node name="Shape" type="CollisionShape3D" parent="GoalDoor/Threshold"]
+shape = SubResource("goal_through")
 
 [node name="EntranceDoor" type="Node3D" parent="."]
 transform = Transform3D(-1.2371134, 0, 0, 0, 1.1881188, 0, 0, 0, -1, 0.45, 0, 24.97)

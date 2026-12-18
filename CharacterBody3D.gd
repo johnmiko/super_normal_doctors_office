@@ -74,9 +74,9 @@ func _on_fall_area_area_3d_body_entered(body):
 func _on_to_level_2_area_3d_2_body_entered(body):
 	# This is not working, need to copy over the code from the receptionist
 	if body.name=="player":
-		# The web demo ships only level 1, so end there if level 3 isn't packed.
-		if ResourceLoader.exists("res://level_3.tscn"):
-			get_tree().change_scene_to_file.call_deferred("res://level_3.tscn")
+		# The web demo ships only level 1, so end there if level 2 isn't packed.
+		if ResourceLoader.exists("res://level_2.tscn"):
+			get_tree().change_scene_to_file.call_deferred("res://level_2.tscn")
 		else:
 			_show_end_message()
 

@@ -89,7 +89,7 @@ material = SubResource("step_b")
 size = Vector3(0.05, 0.025, 0.5)
 
 [sub_resource type="ConvexPolygonShape3D" id="ramp"]
-points = PackedVector3Array(0, -0.03, 0, 0, 1.02, 0, 0, 1.02, -0.5, 1.1, -0.03, -0.5, 1.1, -0.03, 0, 0, -0.03, -0.5)
+points = PackedVector3Array(0, -0.03, 0, 0, 1.005, 0, 0, 1.005, -0.5, 1.1, -0.03, -0.5, 1.1, -0.03, 0, 0, -0.03, -0.5)
 
 [node name="Stairs" type="Node3D"]
 
